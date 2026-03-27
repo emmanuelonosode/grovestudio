@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Surface & Background ── */
+  --color-background:              #F5F0E8;
+  --color-surface:                 #EDE7DC;
+  --color-surface-container-low:   #EDE7DC;
+  --color-surface-container:       #E4DDD1;
+  --color-surface-container-high:  #D8D0C4;
+  --color-surface-variant:         #D2C8B8;
+
+  /* ── Primary — Dark Walnut ── */
+  --color-primary:                 #5C3D1E;
+  --color-primary-container:       #8B6340;
+  --color-on-primary:              #FFFFFF;
+  --color-on-primary-container:    #F0E4D4;
+
+  /* ── Secondary — Medium Oak ── */
+  --color-secondary:               #A07850;
+  --color-secondary-container:     #C4A882;
+  --color-on-secondary:            #FFFFFF;
+  --color-on-secondary-container:  #3D2800;
+
+  /* ── Text ── */
+  --color-on-background:           #1C1108;
+  --color-on-surface:              #1C1108;
+  --color-on-surface-variant:      #4A3728;
+
+  /* ── Outline ── */
+  --color-outline:                 #9E8070;
+  --color-outline-variant:         #C8B8A8;
+
+  /* ── Error ── */
+  --color-error:                   #ba1a1a;
+  --color-on-error:                #ffffff;
+
+  /* ── Inverse ── */
+  --color-inverse-surface:         #332820;
+  --color-inverse-on-surface:      #F5EDE3;
+
+  /* ── Fonts ── */
+  --font-headline: var(--font-noto-serif), serif;
+  --font-body:     var(--font-manrope), sans-serif;
+  --font-label:    var(--font-manrope), sans-serif;
+
+  /* ── Radius ── */
+  --radius-DEFAULT: 0.125rem;
+  --radius-lg:      0.25rem;
+  --radius-xl:      0.5rem;
+  --radius-full:    9999px;
+}
+
+/* ── Typography utilities ── */
+@layer utilities {
+  .display-xl {
+    font-family: var(--font-noto-serif), serif;
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .display-lg {
+    font-family: var(--font-noto-serif), serif;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .headline-lg {
+    font-family: var(--font-noto-serif), serif;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.2;
+  }
+  .headline-md {
+    font-family: var(--font-noto-serif), serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    line-height: 1.25;
+  }
+  .font-headline { font-family: var(--font-noto-serif), serif; }
+  .font-body     { font-family: var(--font-manrope), sans-serif; }
+  .font-label    { font-family: var(--font-manrope), sans-serif; }
+}
+
+/* ── Scroll Reveal Animations ── */
+[data-reveal] {
+  opacity: 0;
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+[data-reveal="fade-up"]    { transform: translateY(40px); }
+[data-reveal="fade-in"]    { transform: none; }
+[data-reveal="slide-left"] { transform: translateX(-40px); }
+[data-reveal="slide-right"]{ transform: translateX(40px); }
+[data-reveal="scale-up"]   { transform: scale(0.92); }
+
+[data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: none !important;
+}
+
+/* ── Global body ── */
+body {
+  font-family: var(--font-manrope), sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+}
+
+/* ── Wood grain texture overlay helper ── */
+.wood-grain {
+  position: relative;
+}
+.wood-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
